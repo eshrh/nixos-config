@@ -1,5 +1,6 @@
 if status is-interactive
     set -g fish_greeting
+    set -g TERM xterm-256color
     alias ls=eza
     if test -f ~/.cache/wal/sequences
         cat ~/.cache/wal/sequences &
