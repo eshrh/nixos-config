@@ -3,6 +3,7 @@
     pkgs.alejandra
     pkgs.android-tools
     pkgs.bottom
+    pkgs.cloudflared
     pkgs.cmake
     pkgs.jq
     pkgs.pandoc
@@ -33,6 +34,14 @@
       user.name = "eshrh";
       user.email = "esrh@esrh.me";
       credential.helper = "store";
+    };
+  };
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+    settings."ssh.decay.ng" = {
+      ProxyCommand =
+        "${pkgs.cloudflared}/bin/cloudflared access ssh --hostname %h";
     };
   };
 }
