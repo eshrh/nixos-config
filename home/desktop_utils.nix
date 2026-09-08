@@ -5,7 +5,6 @@
     pkgs.libnotify
     pkgs.pywal
     pkgs.mpv
-    pkgs.flameshot
     pkgs.xclip
   ];
 
@@ -22,4 +21,12 @@
      mode2     = KEY_F2, r
      mode3     = KEY_F3, l
   '';
+  services.flameshot = {
+    enable = true;
+    settings = {
+      General = {
+        useX11LegacyScreenshot = true;
+      };
+    };
+  };
 }
