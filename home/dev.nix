@@ -1,4 +1,6 @@
-{pkgs, ...}: {
+{pkgs, ...}: let
+  inherit (import ./nonfree/agents.nix {inherit pkgs;}) codexLatest;
+in {
   home.packages = [
     (pkgs.python3.withPackages (python-pkgs: [
       python-pkgs.numpy
@@ -21,6 +23,6 @@
     pkgs.rustc
     pkgs.rust-analyzer
 
-    pkgs.codex
+    codexLatest
   ];
 }

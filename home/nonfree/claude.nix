@@ -1,3 +1,5 @@
-{pkgs, ...}: {
-  home.packages = [pkgs.claude-code];
+{pkgs, ...}: let
+  inherit (import ./agents.nix {inherit pkgs;}) claudeLatest;
+in {
+  home.packages = [claudeLatest];
 }
