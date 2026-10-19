@@ -46,6 +46,19 @@
     variant = "dvorak";
   };
 
+  services.xserver.extraConfig = ''
+    Section "InputClass"
+      Identifier "AULA SC580X half-speed cursor"
+      MatchProduct "AULA-SC580X"
+      MatchIsPointer "on"
+      MatchDriver "libinput"
+      # Scale motion by 0.5 at every speed: 800 DPI feels like 400 DPI.
+      Option "AccelProfile" "custom"
+      Option "AccelStepMotion" "1.0"
+      Option "AccelPointsMotion" "0.0 0.5"
+    EndSection
+  '';
+
   system.stateVersion = "26.05";
 
   services.udev.extraRules = ''
@@ -58,6 +71,6 @@
 
   hardware.bluetooth = {
     enable = true;
-    powerOnBoot = false;
+    powerOnBoot = true;
   };
 }
