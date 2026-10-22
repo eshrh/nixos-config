@@ -48,14 +48,15 @@
 
   services.xserver.extraConfig = ''
     Section "InputClass"
-      Identifier "AULA SC580X half-speed cursor"
-      MatchProduct "AULA-SC580X"
+      Identifier "AULA SC580X cursor speed"
+      # Bluetooth name and 2.4 GHz USB receiver name.
+      MatchProduct "AULA-SC580X|llTECH Wireless-Receiver"
       MatchIsPointer "on"
       MatchDriver "libinput"
-      # Scale motion by 0.5 at every speed: 800 DPI feels like 400 DPI.
+      # Scale motion by 0.6875 at every speed: 800 DPI feels like 550 DPI.
       Option "AccelProfile" "custom"
       Option "AccelStepMotion" "1.0"
-      Option "AccelPointsMotion" "0.0 0.5"
+      Option "AccelPointsMotion" "0.0 0.6875"
     EndSection
   '';
 
