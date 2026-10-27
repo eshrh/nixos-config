@@ -8,6 +8,15 @@
     ./steam.nix
   ];
 
+  nixpkgs.overlays = [
+    (final: prev: {
+      # pywal16's combined wrapper argument breaks with structured attributes.
+      pywal16 = prev.pywal16.overrideAttrs (old: {
+        makeWrapperArgs = prev.lib.concatMap (prev.lib.splitString " ") old.makeWrapperArgs;
+      });
+    })
+  ];
+
   services.xserver = {
     enable = true;
     windowManager.xmonad.enable = true;
