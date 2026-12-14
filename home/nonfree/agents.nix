@@ -1,28 +1,28 @@
 {pkgs}: let
-  codexVersion = "0.159.2";
+  codexVersion = "0.170.0";
   codexReleases = {
     "x86_64-linux" = {
       target = "x86_64-unknown-linux-musl";
-      hash = "sha256-ni0ppxO5RHiyQN7C8Q4RMkzQX6123EPnxjm9+KEzems=";
+      hash = "sha256-p3/4e+e6gJ1xVygnCnj1zjUn3AdSlBbR74kpuQuEdes=";
     };
     "aarch64-linux" = {
       target = "aarch64-unknown-linux-musl";
-      hash = "sha256-BaUkpGPK334+Isf5I1OcDQt0w+eLH18fq1LlDm+zMS8=";
+      hash = "sha256-P34a44xP4nMi4IK4VejuyTbQj6U41itxwH4qU/NOiEc=";
     };
   };
   codexRelease = codexReleases.${pkgs.stdenv.hostPlatform.system};
   claudeLatest =
     (pkgs.claude-code.override {
       manifest = {
-        version = "2.1.283";
+        version = "2.1.322";
         platforms = {
           "linux-x64" = {
             binary = "claude";
-            checksum = "1859583ce32920595c61ef868bee52e1b1594f7486db209935e01f1e5e804ae2";
+            checksum = "bfb3703ad5380242328459bc62ada4bde8ae7ba57c6e1eeadb9c00e08874c478";
           };
           "linux-arm64" = {
             binary = "claude";
-            checksum = "346d294f0103d6fc0de11ac953579b5c62dfa90698a4cfc486b6f927c615e697";
+            checksum = "f220ca50ea4f3222043ff83cc224a1262e0196e9897acc0871efa94235b0c1fd";
           };
         };
       };

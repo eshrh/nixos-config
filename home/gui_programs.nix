@@ -27,6 +27,7 @@ in {
     pkgs.libreoffice
     pkgs.qbittorrent
     pkgs.signal-desktop
+    pkgs.slack
     thunderbird-154
     pkgs.obs-studio
     pkgs.foliate

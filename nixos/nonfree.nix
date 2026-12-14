@@ -5,6 +5,7 @@ in {
     any (isUnfree: isUnfree)
     (map (unfreePkg: hasPrefix unfreePkg (getName pkg)) [
       "claude-code"
+      "slack"
       "steam"
       "steam-run"
       "steam-original"
