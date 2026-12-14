@@ -2,16 +2,33 @@
   config,
   pkgs,
   ...
-}: {
+}: let
+  inori = pkgs.rustPlatform.buildRustPackage {
+    pname = "inori";
+    version = "0.4.1";
+
+    src = pkgs.fetchCrate {
+      pname = "inori";
+      version = "0.4.1";
+      hash = "sha256-tjzY3dIMM986yZU8tRmxWhDxDiT1YQldAtx8wKI+8hM=";
+    };
+
+    cargoHash = "sha256-aiSSDThNRZgSE5B36B+LsIbQdA/hoY86vTXkkZuG16I=";
+
+    meta = pkgs.inori.meta;
+  };
+in {
   home.packages = [
     pkgs.mpc
     pkgs.playerctl
   ];
   programs.inori = {
     enable = true;
+    package = inori;
     settings = {
       dvorak_keybindings = true;
       seek_seconds = 3;
+      nucleo_prefer_prefix = false;
       keybindings = {
         seek = "f";
         seek_backwards = "b";
