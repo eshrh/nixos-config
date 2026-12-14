@@ -115,12 +115,5 @@
   (require 'smartparens-config)
   (smartparens-global-mode 1))
 
-(use-package yasnippet
-  :demand t
-  :custom
-  (yas-indent-line 'fixed)
-  :config
-  (yas-global-mode 1))
-
 (provide 'esrh-editing)
 ;;; esrh-editing.el ends here

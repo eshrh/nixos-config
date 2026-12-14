@@ -103,6 +103,8 @@
       tree-sitter-java
       tree-sitter-javascript
       tree-sitter-julia
+      tree-sitter-markdown
+      tree-sitter-markdown-inline
       tree-sitter-python
       tree-sitter-rust
       tree-sitter-tsx
@@ -141,7 +143,6 @@ in
     ligature
     magit
     marginalia
-    markdown-mode
     nix-mode
     orderless
     outline-magic
@@ -159,9 +160,9 @@ in
     undo-tree
     vertico
     vertico-posframe
+    visual-fill-column
     vterm
     vterm-toggle
-    yasnippet
   ])
   ++ [
     campus

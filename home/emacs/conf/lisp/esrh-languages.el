@@ -223,9 +223,20 @@
 (use-package nix-mode
   :mode "\\.nix\\'")
 
-(use-package markdown-mode
-  :mode (("README\\.md\\'" . gfm-mode)
-         ("\\.md\\'" . markdown-mode)))
+(defun esrh-markdown-mode-setup ()
+  "Configure wrapping for the current Markdown buffer."
+  (setq-local fill-column 90)
+  (visual-line-mode 1))
+
+(use-package markdown-ts-mode
+  :ensure nil
+  :mode (("README\\.md\\'" . markdown-ts-mode)
+         ("\\.md\\'" . markdown-ts-mode))
+  :hook (markdown-ts-mode . esrh-markdown-mode-setup)
+  :custom
+  (markdown-ts-hide-markup t)
+  :config
+  (require 'visual-fill-column))
 
 (use-package typescript-mode
   :mode "\\.ts\\'")

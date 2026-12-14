@@ -43,7 +43,7 @@
 (defun esrh-vterm-process-sentinel (process _event)
   "Kill PROCESS's buffer and window after the process exits."
   (unless (process-live-p process)
-    (when-let ((buffer (process-buffer process)))
+    (when-let* ((buffer (process-buffer process)))
       (when (buffer-live-p buffer)
         (with-current-buffer buffer
           (kill-buffer)
@@ -53,7 +53,7 @@
 (defun esrh-vterm-setup ()
   "Configure the current vterm buffer."
   (hl-line-mode -1)
-  (when-let ((process (get-buffer-process (current-buffer))))
+  (when-let* ((process (get-buffer-process (current-buffer))))
     (set-process-sentinel process #'esrh-vterm-process-sentinel)))
 
 (use-package vterm

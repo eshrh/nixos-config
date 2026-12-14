@@ -86,7 +86,7 @@ Symbols are called as nullary functions with argument 1."
 (defun esrh-create-parent-directory (filename &rest _)
   "Create the parent directory of FILENAME when necessary."
   (unless (file-exists-p filename)
-    (when-let ((directory (file-name-directory filename)))
+    (when-let* ((directory (file-name-directory filename)))
       (make-directory directory t))))
 
 (advice-add 'find-file :before #'esrh-create-parent-directory)

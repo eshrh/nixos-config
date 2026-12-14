@@ -15,7 +15,7 @@
             :override #'esrh-show-paren-locate-near-paren)
 
 (defvar esrh-monospace-font
-  (if-let ((fc-match (executable-find "fc-match")))
+  (if-let* ((fc-match (executable-find "fc-match")))
       (car (split-string
             (string-trim
              (shell-command-to-string
@@ -65,6 +65,10 @@
           (accent . (telephone-line-buffer-modified-segment))))
   (telephone-line-mode 1))
 
+(defun esrh-dashboard-remove-remote-recents ()
+  "Keep Dashboard from opening TRAMP connections for recent files."
+  (setq recentf-list (seq-remove #'file-remote-p recentf-list)))
+
 (use-package dashboard
   :demand t
   :custom
@@ -82,6 +86,8 @@
                           ("Agenda for the coming week:" . "agenda:")))
   (dashboard-banner-logo-title "GNU emacsへようこそ。")
   :config
+  (recentf-mode 1)
+  (esrh-dashboard-remove-remote-recents)
   (setq dashboard-startup-banner
         (expand-file-name
          (if (or (display-graphic-p) (daemonp))
